@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>APPUKKUTTAN - Useless Assistant</title>
+  <style>
+    body {
+      background-color: #1e1e2f;
+      color: #ffffff;
+      font-family: 'Courier New', monospace;
+      padding: 2rem;
+      text-align: center;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 1rem;
+      margin: 10px;
+    }
+    #output {
+      margin-top: 2rem;
+      font-style: italic;
+      color: #ff6f61;
+      min-height: 3em;
+    }
+  </style>
+</head>
+<body>
+  <h1>YOUR SARCASTIC APPUKKUTTAN</h1>
+  <p><em>പേടിക്കണങ്കിൽ അതിനും ഒരു ബുദ്ധിവേണം, അത് ഇവന് ഇല്ല 😂</em></p>
+
+  <input id="command" type="text" placeholder="Ask me something useless..." />
+  <button onclick="respond()">APPUKKUTTAN ON DUTY</button>
+
+  <div id="output"></div>
+
+  <script>
+    const responses = {
+      "time": [
+        "It's sass-o'clock, what else?",
+        "Time flies when you're being unproductive.",
+        "Oh look, another second wasted."
+      ],
+      "joke": [
+        "Why don’t skeletons fight? They don’t have the guts.",
+        "Your life. That’s the joke.",
+        "404: Humor not found."
+      ],
+      "love": [
+        "Aww, no.",
+        "Even robots have standards.",
+        "Love? That feature was deprecated."
+      ],
+      "future": [
+        "Bleak. You're welcome.",
+        "I see... buffering.",
+        "Your future looks like your present, just sadder."
+      ],
+      "look": [
+        "You look... conscious. Congrats.",
+        "Webcam off. Dignity on.",
+        "Is that a look or an accident?"
+      ],
+      "default": [
+        "Wow, even I didn’t care about that question.",
+        "Ask again when I care. Spoiler: I won’t.",
+        "Cool story, bro. Next."
+      ]
+    };
+
+    function respond() {
+      const input = document.getElementById("command").value.toLowerCase();
+      let category = "default";
+
+      if (input.includes("time")) category = "time";
+      else if (input.includes("joke")) category = "joke";
+      else if (input.includes("love")) category = "love";
+      else if (input.includes("future")) category = "future";
+      else if (input.includes("look")) category = "look";
+
+      const response = responses[category][Math.floor(Math.random() * responses[category].length)];
+      document.getElementById("output").innerText = "APPUKKUTTAN: " + response;
+    }
+  </script>
+</body>
+</html>
